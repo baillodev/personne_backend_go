@@ -1,0 +1,25 @@
+# Binaries
+/bin/
+/obj/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+/dist/
+/build/
+
+# Dependency directories
+/vendor/
+
+# IDE/editor configs
+.vscode/
+.idea/
+*.swp
+*.DS_Store
+
+# Go modules
+go.sum
+
