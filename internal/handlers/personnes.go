@@ -33,9 +33,9 @@ func CreatePersonne(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "Personne créée",
+		"source":  "go",
 	})
 }
-
 
 func GetPersonnes(c *gin.Context) {
 	rows, err := db.DB.Query(
@@ -59,7 +59,10 @@ func GetPersonnes(c *gin.Context) {
 		personnes = append(personnes, p)
 	}
 
-	c.JSON(http.StatusOK, personnes)
+	c.JSON(http.StatusOK, gin.H{
+		"data":   personnes,
+		"source": "go",
+	})
 }
 
 func UpdatePersonne(c *gin.Context) {
@@ -92,6 +95,7 @@ func UpdatePersonne(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "Personne mise à jour",
+		"source":  "go",
 	})
 }
 
@@ -115,5 +119,7 @@ func DeletePersonne(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"success": true,
 		"message": "Personne supprimée",
+		"source":  "go",
 	})
+
 }
